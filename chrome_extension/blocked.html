@@ -1,0 +1,53 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>Tautan Diblokir</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 48px auto; padding: 24px; background: #f8fafc; color: #0f172a; }
+    .box { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px; box-shadow: 0 4px 16px rgba(15,23,42,.05); }
+    .badge { display: inline-block; background: #fee2e2; color: #991b1b; padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: 12px; }
+    code { word-break: break-all; background: #f1f5f9; padding: 3px 7px; border-radius: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 16px 0; }
+    .card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; background: #f8fafc; }
+    .card h3 { margin: 0 0 6px; font-size: 14px; }
+    .card p { margin: 4px 0; font-size: 13px; color: #334155; }
+    ul { margin: 8px 0 0 18px; padding: 0; font-size: 13px; color: #334155; }
+    button { margin-top: 16px; margin-right: 8px; padding: 10px 16px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-weight: 600; }
+    button.primary { background: #0f172a; color: #fff; border-color: #0f172a; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <span class="badge">DIBLOKIR — 2-LAYER PHISHING GUARD</span>
+    <h2 style="margin:12px 0 8px;">Tautan mencurigakan dihentikan</h2>
+    <p>URL: <code id="target-url"></code></p>
+    <p>Keputusan Akhir: <strong id="layer"></strong> | Skor Gabungan: <strong id="score"></strong></p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Layer 1 — Naive Bayes & URL</h3>
+        <p>Probabilitas NB: <strong id="nb-prob">-</strong></p>
+        <p>Skor Heuristik URL: <strong id="url-score">-</strong></p>
+        <p id="nb-summary">Menunggu detail sinyal statistik.</p>
+      </div>
+      <div class="card">
+        <h3>Layer 2 — Analisis LLM</h3>
+        <p>Vonis: <strong id="llm-verdict">-</strong></p>
+        <p>Keyakinan: <strong id="llm-conf">-</strong></p>
+        <p id="llm-reason">-</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Indikator & Penjelasan</h3>
+      <p id="reason"></p>
+      <ul id="reasons-list"></ul>
+    </div>
+
+    <button class="primary" id="back-btn">Kembali</button>
+    <button id="proceed-btn">Tetap Lanjutkan (Uji Coba)</button>
+  </div>
+  <script src="blocked.js"></script>
+</body>
+</html>

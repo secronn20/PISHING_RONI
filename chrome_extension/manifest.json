@@ -1,0 +1,25 @@
+﻿{
+  "manifest_version": 3,
+  "name": "2-Layer Phishing Guard",
+  "version": "1.1.0",
+  "description": "Blokir otomatis tautan dan email mencurigakan menggunakan Layer 1 (URL/NB) + Layer 2 (LLM).",
+  "permissions": ["webNavigation", "tabs", "storage"],
+  "host_permissions": ["<all_urls>", "http://127.0.0.1:8000/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*",
+        "https://outlook.live.com/*",
+        "https://outlook.office.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

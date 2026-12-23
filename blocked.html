@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>Tautan Diblokir</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 64px auto; padding: 24px; }
+    .box { border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; }
+    .badge { display: inline-block; background: #fee2e2; color: #991b1b; padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+    code { word-break: break-all; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; }
+    button { margin-top: 16px; margin-right: 8px; padding: 10px 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <span class="badge">DIBLOKIR — 2-LAYER PHISHING GUARD</span>
+    <h2>Tautan mencurigakan dihentikan</h2>
+    <p>URL: <code id="target-url"></code></p>
+    <p>Layer: <strong id="layer"></strong> | Skor: <strong id="score"></strong></p>
+    <p id="reason"></p>
+    <button id="back-btn">Kembali</button>
+    <button id="proceed-btn">Tetap Lanjutkan (Uji Coba)</button>
+  </div>
+  <script src="blocked.js"></script>
+</body>
+</html>
